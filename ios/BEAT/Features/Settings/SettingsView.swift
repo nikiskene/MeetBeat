@@ -4,11 +4,13 @@ struct SettingsView: View {
     @EnvironmentObject private var auth: AuthStore
     @State private var model = SettingsModel()
     @State private var legalDocument: LegalDocument?
+    @Environment(\.colorScheme) private var appearance
+    @State private var showBugReport = false
+    @State private var bugReportingEnabled = false
     @State private var showDelete = false
 
     var body: some View {
-        NavigationStack {
-            Form {
+        Form {
                 if auth.isSuperAdmin {
                     Section {
                         NavigationLink {
@@ -29,6 +31,11 @@ struct SettingsView: View {
                     }
                 }
 
+                if bugReportingEnabled, auth.user?.id != nil {
+                    Section("Support") {
+                        Button { showBugReport = true } label: { Label("Report an issue", systemImage: "ladybug") }
+                    }
+                }
                 Section("Account") {
                     LabeledContent("Email", value: auth.user?.email ?? "—")
                     Button("Sign out", role: .destructive) {
@@ -50,7 +57,16 @@ struct SettingsView: View {
                     }
                 }
             }
-            .task { await model.load(userID: auth.user?.id) }
+            .task {
+                await model.load(userID: auth.user?.id)
+                bugReportingEnabled = await BugReportRepository().isEnabled()
+            }
+            .sheet(isPresented: $showBugReport) {
+                if let userID = auth.user?.id {
+                    BugReportSheet(userID: userID, currentScreen: "Settings", appearance: appearance == .dark ? "dark" : "light",
+                                   draft: BugReportDraft())
+                }
+            }
             .sheet(item: $legalDocument) { document in
                 NavigationStack { LegalDocumentView(document: document) }
             }
@@ -65,7 +81,6 @@ struct SettingsView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                 }
             }
-        }
     }
 
     @ViewBuilder

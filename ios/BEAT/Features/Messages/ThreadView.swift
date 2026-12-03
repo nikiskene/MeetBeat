@@ -5,7 +5,7 @@ struct ThreadView: View {
     let conversation: Conversation
 
     @State private var messages: [BeatMessage] = []
-    @State private var draft = ""
+    @Binding var draft: String
     @State private var isLoading = true
     @State private var isSending = false
     @State private var errorMessage: String?

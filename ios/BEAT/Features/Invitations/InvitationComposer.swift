@@ -12,9 +12,10 @@ struct InvitationComposer: View {
         NavigationStack {
             Form {
                 Section("Today, I’m open to \(beat.label.lowercased())") {
-                    TextField("A quiet coffee, no small talk required", text: $draft.title, axis: .vertical)
+                    TextField("Give your invitation a title", text: $draft.title, axis: .vertical)
+                        .font(.title3.weight(.semibold)).accessibilityLabel("Invitation title")
                     TextField("What would you like to share?", text: $draft.body, axis: .vertical)
-                        .lineLimit(4...8)
+                        .lineLimit(4...8).accessibilityLabel("Invitation details")
                     Text("\(draft.title.unicodeScalars.count)/100 · \(draft.body.unicodeScalars.count)/600")
                         .font(.caption).foregroundStyle(.secondary)
                 }
@@ -32,15 +33,18 @@ struct InvitationComposer: View {
                 }
                 if let error { Text(error).foregroundStyle(.red) }
             }
+            .scrollContentBackground(.hidden).background(BeatTheme.paper)
+            .safeAreaInset(edge: .bottom) {
+                Button(saving ? "Publishing…" : "Publish today’s invitation") { Task { await publish() } }
+                    .buttonStyle(BeatPrimaryButtonStyle()).disabled(saving || !draft.isValid)
+                    .padding(18).background(.bar)
+            }
             .navigationTitle("Make an invitation")
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled(saving)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.disabled(saving) }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(saving ? "Publishing…" : "Publish") { Task { await publish() } }
-                        .disabled(saving || !draft.isValid)
-                }
+
             }
         }
     }

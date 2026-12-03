@@ -14,15 +14,13 @@ struct TodayView: View {
 
     var body: some View {
         NavigationStack {
+            GeometryReader { canvas in
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text("TODAY").font(BeatFont.medium(12))
-                        .tracking(2.5).foregroundStyle(BeatTheme.accent)
-                    Text(showWheel
-                         ? content.text("wheel.question", fallback: "What would feel good today?")
-                         : "Your kind of connection")
-                        .font(BeatFont.light(34))
                     if showWheel {
+                        Text("What feels like you today?")
+                            .font(.system(.largeTitle, design: .rounded).weight(.bold))
+                            .foregroundStyle(BeatTheme.ink)
                         Text(content.text("wheel.instruction", fallback: "Spin, scroll or use the arrows to explore."))
                             .font(BeatFont.regular(14)).foregroundStyle(.secondary)
                         MoodWheel(
@@ -33,7 +31,7 @@ struct TodayView: View {
                             onConfirm: { Task { await confirmBeat() } }
                         )
                     } else if let activeBeat {
-                        ActiveBeatCard(beat: activeBeat.beat) { isEditing = true }
+                        MoodChip(beat: activeBeat.beat) { isEditing = true }
                         InvitationBoardView(
                             beat: activeBeat.beat,
                             onOpenConversation: onOpenConversation
@@ -43,11 +41,16 @@ struct TodayView: View {
                         Text(errorMessage).font(.footnote).foregroundStyle(.red)
                     }
                 }
-                .padding(20)
+                .padding(.horizontal, 22)
+                .padding(.vertical, 24)
+                .frame(maxWidth: 1200).frame(maxWidth: .infinity)
+            }
+            .environment(\.beatCanvasSize, canvas.size)
             }
             .background(BeatTheme.paper)
-            .navigationTitle("BEAT")
+            .navigationTitle("Today")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .principal) { BeatBrand() } }
             .task(id: auth.user?.id) { await load() }
             .onReceive(Timer.publish(every: 30, on: .main, in: .common).autoconnect()) { _ in
                 if let activeBeat, !activeBeat.isActive { self.activeBeat = nil }

@@ -9,11 +9,14 @@ struct InvitationCard: View {
     let onBlock: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack {
-                Label(invitation.beat.label, systemImage: "sparkles")
-                    .foregroundStyle(BeatTheme.accent)
-                Spacer()
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(spacing: 10) {
+                Label(invitation.beat.label, systemImage: invitation.beat.symbol)
+                    .font(.caption.weight(.semibold)).foregroundStyle(invitation.beat.color)
+                    .padding(.horizontal, 12).padding(.vertical, 9)
+                    .background(invitation.beat.color.opacity(0.09)).clipShape(Capsule())
+                Spacer(minLength: 0)
+                if invitation.isMine { Text("YOURS").font(.caption2.weight(.bold)).tracking(1).foregroundStyle(BeatTheme.muted) }
                 Menu {
                     if invitation.isMine {
                         Button("Close invitation", role: .destructive, action: onClose)
@@ -21,33 +24,43 @@ struct InvitationCard: View {
                         Button("Report invitation", action: onReport)
                         Button("Block this person", role: .destructive, action: onBlock)
                     }
-                } label: { Image(systemName: "ellipsis.circle").padding(8) }
-                .accessibilityLabel("Invitation actions")
+                } label: {
+                    Image(systemName: "ellipsis").font(.body.weight(.bold))
+                        .foregroundStyle(BeatTheme.muted).frame(minWidth: 44, minHeight: 44)
+                }.accessibilityLabel("Invitation actions")
             }
-            Text(invitation.title).font(BeatFont.medium(24)).fixedSize(horizontal: false, vertical: true)
-            Text(invitation.body).font(.body)
+            Text(invitation.title).font(.system(.title2, design: .rounded).weight(.bold))
+                .foregroundStyle(BeatTheme.ink).fixedSize(horizontal: false, vertical: true)
+            Text(invitation.body).font(.body).foregroundStyle(BeatTheme.muted).lineSpacing(4)
             if !invitation.comforts.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    ForEach(invitation.comforts, id: \.self) { Text("· \($0)").font(.subheadline) }
-                }.foregroundStyle(.secondary)
+                ComfortFlow {
+                    ForEach(invitation.comforts, id: \.self) { ComfortTag(title: $0) }
+                }
             }
-            Divider()
-            HStack(alignment: .top) {
+            Rectangle().fill(BeatTheme.border).frame(height: 1)
+            HStack(spacing: 12) {
+                Text(String((invitation.displayName ?? "B").prefix(1)).uppercased())
+                    .font(.subheadline.weight(.bold)).foregroundStyle(invitation.beat.color)
+                    .frame(width: 38, height: 38).background(invitation.beat.color.opacity(0.09)).clipShape(Circle())
                 VStack(alignment: .leading, spacing: 4) {
                     Text(invitation.isMine ? "Your invitation" : (invitation.displayName ?? "BEAT member"))
-                        .font(.subheadline.weight(.medium))
-                    if let city = invitation.city { Text(city).font(.caption).foregroundStyle(.secondary) }
-                    Text("Closes \(invitation.expiresAt, style: .relative)").font(.caption).foregroundStyle(.secondary)
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(BeatTheme.ink)
+                    HStack(spacing: 4) {
+                        if let city = invitation.city { Text(city); Text("·") }
+                        Text("Closes \(invitation.expiresAt, style: .relative)")
+                    }.font(.caption).foregroundStyle(BeatTheme.muted)
                 }
-                Spacer()
-                if !invitation.isMine {
-                    Button(hasReplied ? "Reply sent" : "That’s my kind of thing", action: onReply)
-                        .buttonStyle(.borderedProminent).disabled(hasReplied)
-                }
+                Spacer(minLength: 0)
+            }
+            if !invitation.isMine {
+                Button(action: onReply) {
+                    Label(hasReplied ? "Reply sent" : "That’s my kind of thing", systemImage: hasReplied ? "checkmark" : "arrow.up.right")
+                }.buttonStyle(BeatPrimaryButtonStyle()).disabled(hasReplied)
             }
         }
         .padding(22).background(BeatTheme.card)
-        .clipShape(RoundedRectangle(cornerRadius: 24))
-        .overlay(RoundedRectangle(cornerRadius: 24).stroke(BeatTheme.border))
+        .clipShape(RoundedRectangle(cornerRadius: 26))
+        .overlay(RoundedRectangle(cornerRadius: 26).stroke(BeatTheme.border))
+        .shadow(color: BeatTheme.brandDark.opacity(0.035), radius: 16, y: 6)
     }
 }

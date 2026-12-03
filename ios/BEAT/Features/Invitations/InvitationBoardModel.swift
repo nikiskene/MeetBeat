@@ -7,10 +7,16 @@ final class InvitationBoardModel: ObservableObject {
     @Published var loading = false
     @Published var busy = false
     @Published var error: String?
+    private let isPreview: Bool
+    init(previewInvitations: [ConnectionInvitation]? = nil) {
+        isPreview = previewInvitations != nil
+        invitations = previewInvitations ?? []
+    }
     private var generation = UUID()
     private let repository = InvitationRepository()
 
     func load(beat: BeatOption?) async {
+        guard !isPreview else { return }
         let requestID = UUID()
         generation = requestID
         loading = true

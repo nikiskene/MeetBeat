@@ -38,7 +38,10 @@ for path in files:
                 visit(child)
         visit(tree.root_node)
     assert len(source.splitlines()) <= 200, path
-    assert f'/* {path.name} in Sources */' in project, path
+    if 'BEATUITests' in path.parts:
+        assert 'path: BEATUITests' in (root / 'ios/project.yml').read_text()
+    else:
+        assert f'/* {path.name} in Sources */' in project, path
 # Every Xcode object reference should have a definition.
 known = set(re.findall(r'^\s*([A-F0-9]{24}) /\*.*?\*/ =', project, re.M))
 references = set(re.findall(r'([A-F0-9]{24}) /\*', project))

@@ -1,10 +1,14 @@
 import SwiftUI
 
+enum InvitationBoardMode { case discover, manage }
+
 struct InvitationBoardView: View {
+    let mode: InvitationBoardMode
     let beat: BeatOption
     let onOpenConversation: (UUID) -> Void
     @EnvironmentObject private var auth: AuthStore
-    @StateObject private var model = InvitationBoardModel()
+    @StateObject private var model: InvitationBoardModel
+    @State private var focusedID: UUID?
     @State private var compose = false
     @State private var showingReplies = false
     @State private var allBeats = false
@@ -14,17 +18,27 @@ struct InvitationBoardView: View {
     @State private var reportedReply: InvitationReply?
     private var filter: BeatOption? { allBeats ? nil : beat }
 
+    init(beat: BeatOption, mode: InvitationBoardMode = .discover,
+         previewInvitations: [ConnectionInvitation]? = nil, onOpenConversation: @escaping (UUID) -> Void) {
+        self.beat = beat
+        self.mode = mode
+        _allBeats = State(initialValue: previewInvitations != nil)
+        self.onOpenConversation = onOpenConversation
+        _model = StateObject(wrappedValue: InvitationBoardModel(previewInvitations: previewInvitations))
+    }
+    private var visibleInvitations: [ConnectionInvitation] {
+        mode == .manage ? model.invitations.filter(\.isMine) : model.invitations
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Text("Find your people. On your terms.").font(BeatFont.light(30))
-            Text("Start with something you’d enjoy sharing. Friendship, company, a spark—let the connection find its own shape.")
-                .foregroundStyle(.secondary)
-            Button("Make today’s invitation") { compose = true }
-                .buttonStyle(.borderedProminent)
-            Picker("View", selection: $showingReplies) {
-                Text("Invitations").tag(false)
-                Text("Replies").tag(true)
-            }.pickerStyle(.segmented)
+            InvitationHero(isManaging: mode == .manage) { compose = true }
+            if mode == .manage {
+                Picker("View", selection: $showingReplies) {
+                    Text("Your invitations").tag(false)
+                    Text("Replies").tag(true)
+                }.pickerStyle(.segmented).padding(.vertical, 4)
+            }
             if let error = model.error {
                 Text(error).foregroundStyle(.red)
                 Button("Try again") { Task { await model.load(beat: filter) } }
@@ -36,23 +50,26 @@ struct InvitationBoardView: View {
                 }, onReport: { reportedReply = $0 }, onBlock: { blockingUserID = $0 },
                 onOpenConversation: onOpenConversation)
             } else {
-                Toggle("Explore every kind of BEAT", isOn: $allBeats)
-                Text("Nearby invitations within both people’s distance settings. Yours appears first. No photo ranking or swiping.")
-                    .font(.caption).foregroundStyle(.secondary)
-                if model.invitations.isEmpty {
-                    ContentUnavailableView("Make room for your kind of connection", systemImage: "sparkles",
-                        description: Text("No invitations nearby yet. Publish yours, try all BEATs, or check your location and distance settings."))
-                }
-                // Adaptive columns use available space on expanded displays; no device-name checks.
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 260), alignment: .top)], spacing: 18) {
-                    ForEach(model.invitations) { invitation in
-                        InvitationCard(invitation: invitation, hasReplied: model.hasReplied(to: invitation.id),
-                            onReply: { selection = invitation; action = .reply },
-                            onClose: { Task { await model.close(invitation, beat: filter) } },
-                            onReport: { selection = invitation; action = .report },
-                            onBlock: { blockingUserID = invitation.ownerID })
+                if mode == .discover {
+                    HStack {
+                        Text("Open invitations").font(.headline)
+                        Spacer()
+                        Picker("Invitation filter", selection: $allBeats) {
+                            Text(beat.label).tag(false)
+                            Text("All BEATs").tag(true)
+                        }.pickerStyle(.menu).frame(minHeight: 44)
                     }
+                    Text("Nearby, within both people’s distance preferences.")
+                        .font(.caption).foregroundStyle(BeatTheme.muted)
                 }
+                if visibleInvitations.isEmpty {
+                    InvitationEmptyState(isManaging: mode == .manage) { compose = true }
+                }
+                InvitationGallery(invitations: visibleInvitations, replies: model.replies, focusedID: $focusedID,
+                    onReply: { selection = $0; action = .reply },
+                    onClose: { invitation in Task { await model.close(invitation, beat: filter) } },
+                    onReport: { selection = $0; action = .report },
+                    onBlock: { blockingUserID = $0.ownerID })
             }
         }
         .disabled(model.busy)

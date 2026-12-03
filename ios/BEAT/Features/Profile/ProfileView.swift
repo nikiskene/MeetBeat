@@ -87,8 +87,15 @@ struct ProfileView: View {
             }
             .scrollContentBackground(.hidden)
             .background(BeatTheme.paper)
-            .navigationTitle("tab.profile")
+            .navigationTitle(isRequiredCompletion ? "Your profile" : "You")
             .toolbar {
+                if !isRequiredCompletion {
+                    ToolbarItem(placement: .topBarLeading) {
+                        NavigationLink { SettingsView() } label: {
+                            Image(systemName: "gearshape").frame(minWidth: 44, minHeight: 44)
+                        }.accessibilityLabel("Settings and support")
+                    }
+                }
                 if isRequiredCompletion {
                     ToolbarItem(placement: .cancellationAction) {
                         NavigationLink("Settings") { SettingsView() }

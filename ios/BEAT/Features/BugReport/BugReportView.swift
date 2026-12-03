@@ -47,7 +47,7 @@ struct FloatingBugReporter: View {
     }
 }
 
-private struct BugReportSheet: View {
+struct BugReportSheet: View {
     @Environment(\.dismiss) private var dismiss
     let userID: UUID
     let currentScreen: String
@@ -121,7 +121,7 @@ private struct BugReportSheet: View {
 
 @MainActor
 @Observable
-private final class BugReportDraft {
+final class BugReportDraft {
     var screenshot: Data?
 }
 

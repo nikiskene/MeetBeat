@@ -24,6 +24,9 @@ struct ContentEntry: Codable, Sendable {
 final class ContentService: ObservableObject {
     static let shared = ContentService()
     @Published private var remote: [String: String] = [:]
+    #if DEBUG
+    private var loggedFallbacks: Set<String> = []
+    #endif
     private let cacheKey = "beat.content.en"
 
     private init() {
@@ -37,7 +40,7 @@ final class ContentService: ObservableObject {
         let candidate = remote[key]?.trimmingCharacters(in: .whitespacesAndNewlines)
         let result = Self.resolve(candidate, fallback: fallback, values: values)
         #if DEBUG
-        if candidate == nil {
+        if candidate == nil && loggedFallbacks.insert(key).inserted {
             print("BEAT content fallback used for missing key: \(key)")
         }
         if result.range(of: #"\{[^}]+\}"#, options: .regularExpression) != nil {
