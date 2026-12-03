@@ -8,6 +8,7 @@ struct AdminDashboardView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
+                NavigationLink("Invitation reports") { InvitationModerationView() }
                 Text("Live operational overview and production controls.")
                     .foregroundStyle(.secondary)
                 if isLoading {

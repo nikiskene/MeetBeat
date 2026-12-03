@@ -2,23 +2,23 @@ import SwiftUI
 import UIKit
 
 enum BeatTheme {
-    static let paper = Color.adaptive(light: 0xFDFCF9, dark: 0x11100F)
-    static let surface = Color.adaptive(light: 0xF9F6F0, dark: 0x1B1917)
-    static let card = Color.adaptive(light: 0xFFFFFF, dark: 0x24211E)
-    static let ink = Color.adaptive(light: 0x141414, dark: 0xF5F0E8)
-    static let muted = Color.adaptive(light: 0x333333, dark: 0xC5BDB3)
-    static let border = Color.adaptive(light: 0xE8E0D0, dark: 0x403A34)
-    static let accent = Color.adaptive(light: 0xB07D6C, dark: 0xD6A18E)
-    static let accentLight = Color.adaptive(light: 0xDFC4B8, dark: 0x9A6C5E)
-    static let gold = Color.adaptive(light: 0xC9B48A, dark: 0xD8C293)
+    static let paper = Color.adaptive(light: 0xFAFAFE, dark: 0x12121C)
+    static let surface = Color.adaptive(light: 0xF0EFF8, dark: 0x1C1C2C)
+    static let card = Color.adaptive(light: 0xFFFFFF, dark: 0x222234)
+    static let ink = Color.adaptive(light: 0x1B1934, dark: 0xF5F3FF)
+    static let muted = Color.adaptive(light: 0x55546B, dark: 0xBCBCD0)
+    static let border = Color.adaptive(light: 0xE4E2F0, dark: 0x3A394F)
+    static let accent = Color.adaptive(light: 0x5545C9, dark: 0xB4AAFF)
+    static let accentLight = Color.adaptive(light: 0xE2DDFB, dark: 0x5C4E9A)
+    static let gold = Color.adaptive(light: 0xF1B194, dark: 0xF1B194)
 
-    static let brandDark = Color(hex: 0x141414)
-    static let primaryAction = Color.adaptive(light: 0x141414, dark: 0xF5F0E8)
-    static let primaryActionText = Color.adaptive(light: 0xFFFFFF, dark: 0x141414)
-    static let moodPanel = Color.adaptive(light: 0xEEE5D8, dark: 0x211E1B)
-    static let moodCanvas = Color.adaptive(light: 0xF7F0E6, dark: 0x302B27)
-    static let moodButton = Color.adaptive(light: 0xF8F2E9, dark: 0x2A2622)
-    static let moodBorder = Color.adaptive(light: 0xDFD4C6, dark: 0x4B433C)
+    static let brandDark = Color(hex: 0x19172F)
+    static let primaryAction = Color.adaptive(light: 0x5545C9, dark: 0xB4AAFF)
+    static let primaryActionText = Color.adaptive(light: 0xFFFFFF, dark: 0x1B1934)
+    static let moodPanel = Color.adaptive(light: 0xF0EDFD, dark: 0x25223B)
+    static let moodCanvas = Color.adaptive(light: 0xFFFFFF, dark: 0x302C48)
+    static let moodButton = Color.adaptive(light: 0xFFFFFF, dark: 0x302C48)
+    static let moodBorder = Color.adaptive(light: 0xDED8F6, dark: 0x494060)
 }
 
 enum BeatFont {
@@ -27,15 +27,15 @@ enum BeatFont {
     }
 
     static func light(_ size: CGFloat) -> Font {
-        .custom("Inter-Regular_Light", size: size)
+        .custom("Inter-Regular", size: size).weight(.light)
     }
 
     static func medium(_ size: CGFloat) -> Font {
-        .custom("Inter-Regular_Medium", size: size)
+        .custom("Inter-Regular", size: size).weight(.medium)
     }
 
     static func semibold(_ size: CGFloat) -> Font {
-        .custom("Inter-Regular_SemiBold", size: size)
+        .custom("Inter-Regular", size: size).weight(.semibold)
     }
 
     static func italic(_ size: CGFloat) -> Font {

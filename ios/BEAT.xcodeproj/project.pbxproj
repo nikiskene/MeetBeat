@@ -82,6 +82,26 @@
 		F15927E9DEE7BFDBDF8F51F0 /* DiscoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19802DA0D31541A2916EF093 /* DiscoveryView.swift */; };
 		F4B06849FA8AE7AE07187566 /* AdminUserMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6A056E207CFD2733A06D7D0 /* AdminUserMapView.swift */; };
 		F6D9491846AD522BFF8FCD58 /* DiscoverySettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 482AC7F70C78EDDDBF889E1F /* DiscoverySettings.swift */; };
+		267CC3F612B3A4E6E42275AA /* ConnectionInvitation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BF0059076C4654F028E1E19 /* ConnectionInvitation.swift */; };
+		C927F4C67E898E2BC2BE4202 /* ConversationSafety.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52D91687798DA8D4DBF4D43 /* ConversationSafety.swift */; };
+		6642D18795B926FE4163E7B8 /* InvitationActionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 638F3D2EADE25BB1F40B4F4A /* InvitationActionSheet.swift */; };
+		4A07A292F03EBA87B096F46F /* InvitationBoardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3A6B73DDD306CF7A1372D32 /* InvitationBoardModel.swift */; };
+		622BCA9F8DD3360232E966E2 /* InvitationBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62134FD029D5D99D3F3FD36C /* InvitationBoardView.swift */; };
+		04FA2D616B6E00FE27627984 /* InvitationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 498A230C8658131F81C54194 /* InvitationCard.swift */; };
+		DD97F6670639AF0B13251174 /* InvitationComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98B7F92D45052415CCE3E19E /* InvitationComposer.swift */; };
+		01362BFDB7A104389AA5AB8B /* InvitationModerationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F706BEF2DA4EAF9BBF178B9 /* InvitationModerationView.swift */; };
+		3031B48C2A62886C8BDB3CBA /* InvitationRepliesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B347C146E5B7F50EBE61C6B6 /* InvitationRepliesView.swift */; };
+		7B83A88A97AF9ADC3D42DFDA /* InvitationRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 946BE634CA437F9ED5358FF1 /* InvitationRepository.swift */; };
+		714A4AB22115587C0CC0A3D0 /* InvitationDraftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E43542488085035435F2D4FC /* InvitationDraftTests.swift */; };
+		08E5542AB22B676797EDF63D /* ReplyReportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98A8D7DBDB69CF631C80EC14 /* ReplyReportSheet.swift */; };
+		18D3E79EEBC206A211800B90 /* BeatCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = E566B7151CBD905F196B862A /* BeatCanvas.swift */; };
+		B2ED32ECD468C19CC303F06E /* InvitationGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2550B51438A2AD43A23697DD /* InvitationGallery.swift */; };
+		82FEC3C9163AD856C622CD89 /* InvitationEmptyState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3443AF1F751DE57B98E90253 /* InvitationEmptyState.swift */; };
+		5AE104A0852196E299738DF5 /* InvitationVisuals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 571943AD39C36A132DBA7D05 /* InvitationVisuals.swift */; };
+		E25AA003CA81F709D4B1049B /* InvitationDesignPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACA58D594C42FDE389CF7FC0 /* InvitationDesignPreview.swift */; };
+		1489D04832F40DB58BD4A30B /* ComfortFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECD70F975C66A27034F2C5D /* ComfortFlow.swift */; };
+		D9FE0E5EC9B392564A219852 /* ConversationRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4F02F08F5AA9B59279C2257 /* ConversationRow.swift */; };
+		1627E561CB945C5768220F9D /* BeatCanvasTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BAD66AC02C95E3618B71336 /* BeatCanvasTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -173,6 +193,26 @@
 		FE86726DDC0B0328618C170E /* ProfileRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRepository.swift; sourceTree = "<group>"; };
 		FF99BE471DE575607F200FD9 /* BugReportRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BugReportRepository.swift; sourceTree = "<group>"; };
 		FFFB01FB02CF50241A18B670 /* AvatarChoiceSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarChoiceSheet.swift; sourceTree = "<group>"; };
+		2BF0059076C4654F028E1E19 /* ConnectionInvitation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionInvitation.swift; sourceTree = "<group>"; };
+		B52D91687798DA8D4DBF4D43 /* ConversationSafety.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationSafety.swift; sourceTree = "<group>"; };
+		638F3D2EADE25BB1F40B4F4A /* InvitationActionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationActionSheet.swift; sourceTree = "<group>"; };
+		D3A6B73DDD306CF7A1372D32 /* InvitationBoardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationBoardModel.swift; sourceTree = "<group>"; };
+		62134FD029D5D99D3F3FD36C /* InvitationBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationBoardView.swift; sourceTree = "<group>"; };
+		498A230C8658131F81C54194 /* InvitationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationCard.swift; sourceTree = "<group>"; };
+		98B7F92D45052415CCE3E19E /* InvitationComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationComposer.swift; sourceTree = "<group>"; };
+		8F706BEF2DA4EAF9BBF178B9 /* InvitationModerationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationModerationView.swift; sourceTree = "<group>"; };
+		B347C146E5B7F50EBE61C6B6 /* InvitationRepliesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationRepliesView.swift; sourceTree = "<group>"; };
+		946BE634CA437F9ED5358FF1 /* InvitationRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationRepository.swift; sourceTree = "<group>"; };
+		E43542488085035435F2D4FC /* InvitationDraftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationDraftTests.swift; sourceTree = "<group>"; };
+		98A8D7DBDB69CF631C80EC14 /* ReplyReportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplyReportSheet.swift; sourceTree = "<group>"; };
+		E566B7151CBD905F196B862A /* BeatCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatCanvas.swift; sourceTree = "<group>"; };
+		2550B51438A2AD43A23697DD /* InvitationGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationGallery.swift; sourceTree = "<group>"; };
+		3443AF1F751DE57B98E90253 /* InvitationEmptyState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationEmptyState.swift; sourceTree = "<group>"; };
+		571943AD39C36A132DBA7D05 /* InvitationVisuals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationVisuals.swift; sourceTree = "<group>"; };
+		ACA58D594C42FDE389CF7FC0 /* InvitationDesignPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationDesignPreview.swift; sourceTree = "<group>"; };
+		4ECD70F975C66A27034F2C5D /* ComfortFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfortFlow.swift; sourceTree = "<group>"; };
+		C4F02F08F5AA9B59279C2257 /* ConversationRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationRow.swift; sourceTree = "<group>"; };
+		7BAD66AC02C95E3618B71336 /* BeatCanvasTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatCanvasTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -277,6 +317,7 @@
 		67A8C50FEC1F05414D4AEE0D /* Messages */ = {
 			isa = PBXGroup;
 			children = (
+				C4F02F08F5AA9B59279C2257 /* ConversationRow.swift */,
 				0B468A760128468DA95FDFDA /* MessagesView.swift */,
 				E052FDD7465F21B60FBA9255 /* ThreadView.swift */,
 			);
@@ -315,6 +356,7 @@
 				7142B60F32915CED7205A671 /* Onboarding */,
 				DF1BAD992C0B5278FDFE96F0 /* Profile */,
 				CA769F96A69FE00DE108CCF5 /* Settings */,
+				ADEFF0AA3109BF46BC22A4D3 /* Invitations */,
 				1CF03ED74E5ACE884EE1DED3 /* Today */,
 			);
 			path = Features;
@@ -356,8 +398,10 @@
 		967EBD09C8BAA66C310B10B5 /* BEATTests */ = {
 			isa = PBXGroup;
 			children = (
+				7BAD66AC02C95E3618B71336 /* BeatCanvasTests.swift */,
 				5B23D9676F21072262BF5A04 /* BeatOptionTests.swift */,
 				4AA3AE445F31878C49D4A696 /* ConnectionScorerTests.swift */,
+				E43542488085035435F2D4FC /* InvitationDraftTests.swift */,
 				29EFFEEAFC0D1A81EBBF6E9F /* ReleaseContractTests.swift */,
 			);
 			path = BEATTests;
@@ -479,6 +523,30 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		ADEFF0AA3109BF46BC22A4D3 /* Invitations */ = {
+			isa = PBXGroup;
+			children = (
+				4ECD70F975C66A27034F2C5D /* ComfortFlow.swift */,
+				ACA58D594C42FDE389CF7FC0 /* InvitationDesignPreview.swift */,
+				571943AD39C36A132DBA7D05 /* InvitationVisuals.swift */,
+				3443AF1F751DE57B98E90253 /* InvitationEmptyState.swift */,
+				2550B51438A2AD43A23697DD /* InvitationGallery.swift */,
+				E566B7151CBD905F196B862A /* BeatCanvas.swift */,
+				98A8D7DBDB69CF631C80EC14 /* ReplyReportSheet.swift */,
+				2BF0059076C4654F028E1E19 /* ConnectionInvitation.swift */,
+				B52D91687798DA8D4DBF4D43 /* ConversationSafety.swift */,
+				638F3D2EADE25BB1F40B4F4A /* InvitationActionSheet.swift */,
+				D3A6B73DDD306CF7A1372D32 /* InvitationBoardModel.swift */,
+				62134FD029D5D99D3F3FD36C /* InvitationBoardView.swift */,
+				498A230C8658131F81C54194 /* InvitationCard.swift */,
+				98B7F92D45052415CCE3E19E /* InvitationComposer.swift */,
+				8F706BEF2DA4EAF9BBF178B9 /* InvitationModerationView.swift */,
+				B347C146E5B7F50EBE61C6B6 /* InvitationRepliesView.swift */,
+				946BE634CA437F9ED5358FF1 /* InvitationRepository.swift */,
+			);
+			path = Invitations;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -576,6 +644,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1627E561CB945C5768220F9D /* BeatCanvasTests.swift in Sources */,
+				714A4AB22115587C0CC0A3D0 /* InvitationDraftTests.swift in Sources */,
 				D5AE5AA8B1F68C4BC7576102 /* BeatOptionTests.swift in Sources */,
 				0D23FD152F714865DB66A239 /* ConnectionScorerTests.swift in Sources */,
 				858F1DA6B34D3A4914C66FAB /* ReleaseContractTests.swift in Sources */,
@@ -586,6 +656,24 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D9FE0E5EC9B392564A219852 /* ConversationRow.swift in Sources */,
+				1489D04832F40DB58BD4A30B /* ComfortFlow.swift in Sources */,
+				E25AA003CA81F709D4B1049B /* InvitationDesignPreview.swift in Sources */,
+				5AE104A0852196E299738DF5 /* InvitationVisuals.swift in Sources */,
+				82FEC3C9163AD856C622CD89 /* InvitationEmptyState.swift in Sources */,
+				B2ED32ECD468C19CC303F06E /* InvitationGallery.swift in Sources */,
+				18D3E79EEBC206A211800B90 /* BeatCanvas.swift in Sources */,
+				08E5542AB22B676797EDF63D /* ReplyReportSheet.swift in Sources */,
+				267CC3F612B3A4E6E42275AA /* ConnectionInvitation.swift in Sources */,
+				C927F4C67E898E2BC2BE4202 /* ConversationSafety.swift in Sources */,
+				6642D18795B926FE4163E7B8 /* InvitationActionSheet.swift in Sources */,
+				4A07A292F03EBA87B096F46F /* InvitationBoardModel.swift in Sources */,
+				622BCA9F8DD3360232E966E2 /* InvitationBoardView.swift in Sources */,
+				04FA2D616B6E00FE27627984 /* InvitationCard.swift in Sources */,
+				DD97F6670639AF0B13251174 /* InvitationComposer.swift in Sources */,
+				01362BFDB7A104389AA5AB8B /* InvitationModerationView.swift in Sources */,
+				3031B48C2A62886C8BDB3CBA /* InvitationRepliesView.swift in Sources */,
+				7B83A88A97AF9ADC3D42DFDA /* InvitationRepository.swift in Sources */,
 				0073CEEE309EE58297CA6C8D /* ActiveBeatRepository.swift in Sources */,
 				42CBDC599F6CAEC24C6B1478 /* AdminBugReportDetail.swift in Sources */,
 				83E37D67A046EF6D2D93BC91 /* AdminBugReportsView.swift in Sources */,

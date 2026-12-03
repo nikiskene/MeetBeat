@@ -61,7 +61,6 @@ private extension Profile {
     var hasRequiredProfile: Bool {
         displayName?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
             && birthdate != nil
-            && gender?.isEmpty == false
             && (bio?.trimmingCharacters(in: .whitespacesAndNewlines).count ?? 0) >= 40
     }
 }

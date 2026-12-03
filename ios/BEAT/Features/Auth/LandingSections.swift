@@ -3,15 +3,15 @@ import SwiftUI
 struct HowItWorksSection: View {
     @ObservedObject private var content = ContentService.shared
     private var steps: [(String, String, String)] { [
-        ("01", text("welcome.step_1.title", "Tell us how you connect"), text("welcome.step_1.body", "Answer ten thoughtful questions so BEAT can understand your natural communication and connection style.")),
-        ("02", text("welcome.step_2.title", "Choose today’s BEAT"), text("welcome.step_2.body", "Deep Talk, Coffee, Adventure or Quiet Time: choose what would genuinely feel good today.")),
-        ("03", text("welcome.step_3.title", "Meet people who agree"), text("welcome.step_3.body", "Browse everyone nearby who chose the same BEAT and fits your age, gender and distance preferences. Like as many people as you genuinely want to meet."))
+        ("01", text("welcome.invitations.step_1.title", "Tell us how you connect"), text("welcome.invitations.step_1.body", "Answer ten thoughtful questions so BEAT can understand your natural communication and connection style.")),
+        ("02", text("welcome.invitations.step_2.title", "Choose today’s BEAT"), text("welcome.invitations.step_2.body", "Deep Talk, Coffee, Adventure or Quiet Time: choose what would genuinely feel good today.")),
+        ("03", text("welcome.invitations.step_3.title", "Make an invitation"), text("welcome.invitations.step_3.body", "Say what you’d enjoy sharing and what makes it comfortable. Reply to an invitation; a conversation opens when the host accepts."))
     ] }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            eyebrow(text("welcome.how_it_works.label", "How BEAT works").uppercased())
-            Text(text("welcome.how_it_works.title", "Start with the kind of connection you want today."))
+            eyebrow(text("welcome.invitations.how_it_works.label", "How BEAT works").uppercased())
+            Text(text("welcome.invitations.how_it_works.title", "Start with the kind of connection you want today."))
                 .font(BeatFont.light(36))
                 .padding(.top, 12)
                 .padding(.bottom, 28)
@@ -44,24 +44,24 @@ struct ConversationFirstSection: View {
     @ObservedObject private var content = ContentService.shared
     private let items = [
         ("message", "Shared intention"),
-        ("heart", "Personal compatibility"),
-        ("shield", "Verified profiles"),
+        ("heart", "Communication preferences"),
+        ("shield", "Your boundaries"),
         ("arrow.right", "Your own pace")
     ]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            eyebrow(content.text("welcome.connection.label", fallback: "Many ways to connect").uppercased(), color: BeatTheme.gold)
-            Text(content.text("welcome.connection.title", fallback: "Attraction does not follow one script."))
+            eyebrow(content.text("welcome.invitations.connection.label", fallback: "Many ways to connect").uppercased(), color: BeatTheme.gold)
+            Text(content.text("welcome.invitations.connection.title", fallback: "Connection does not need a script."))
                 .font(BeatFont.light(36))
                 .foregroundStyle(.white)
                 .padding(.vertical, 18)
             Text(content.text(
-                "welcome.connection.body_1",
+                "welcome.invitations.connection.body_1",
                 fallback: "Some people connect through conversation. Others through humour, curiosity, music, movement, silence or a shared adventure."
             ) + "\n\n" + content.text(
-                "welcome.connection.body_2",
-                fallback: "BEAT helps you find people who want a similar kind of connection today, while still leaving you free to browse, choose and follow your own curiosity."
+                "welcome.invitations.connection.body_2",
+                fallback: "Choose quiet settings, direct communication or time to reply. No diagnosis required. Friendship, company and romance are possibilities, not boxes you must choose."
             ))
                 .foregroundStyle(.white.opacity(0.70))
                 .lineSpacing(5)
@@ -130,14 +130,14 @@ struct LandingCallToAction: View {
     var body: some View {
         VStack(spacing: 22) {
             Text("BEAT").font(BeatFont.medium(22)).tracking(6)
-            Text(content.text("welcome.cta.title", fallback: "What would feel good today?"))
+            Text(content.text("welcome.invitations.cta.title", fallback: "What would feel good today?"))
                 .font(BeatFont.light(36))
                 .multilineTextAlignment(.center)
-            Text(content.text("welcome.cta.body", fallback: "Choose your BEAT and discover who is on the same wavelength."))
+            Text(content.text("welcome.invitations.cta.body", fallback: "Choose your BEAT and discover who is on the same wavelength."))
                 .foregroundStyle(BeatTheme.muted.opacity(0.68))
                 .multilineTextAlignment(.center)
                 .lineSpacing(5)
-            Button(content.text("welcome.cta.button", fallback: "Join BEAT"), action: onJoin)
+            Button(content.text("welcome.invitations.cta.button", fallback: "Join BEAT"), action: onJoin)
                 .font(BeatFont.medium(15))
                 .foregroundStyle(BeatTheme.primaryActionText)
                 .padding(.horizontal, 34)

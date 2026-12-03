@@ -1,0 +1,63 @@
+name: Invitation checks
+on:
+  pull_request:
+  push:
+    branches: [feature/invitation-first]
+concurrency:
+  group: invitation-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:invitations
+      - run: npm run typecheck
+      - run: npm run build
+  native:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure isolated test backend
+        run: |
+          echo 'VITE_SUPABASE_URL = https:/$()/example.supabase.co' > ios/Config/Secrets.xcconfig
+          echo 'VITE_SUPABASE_ANON_KEY = test-only-key' >> ios/Config/Secrets.xcconfig
+      - name: Generate project including UI screenshot tests
+        run: |
+          if ! command -v xcodegen >/dev/null; then brew install xcodegen; fi
+          cd ios
+          xcodegen generate
+      - name: Build native iOS app and test bundle
+        run: |
+          xcodebuild build-for-testing -project ios/BEAT.xcodeproj -scheme BEAT \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath /tmp/beat-derived CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES TARGETED_DEVICE_FAMILY="1,2"
+      - name: Run XCTest on an available iPhone simulator
+        run: |
+          device_id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin); print(next(d["udid"] for runtime,devices in data["devices"].items() if "iOS" in runtime for d in devices if d["name"].startswith("iPhone")))')
+          xcodebuild test-without-building -project ios/BEAT.xcodeproj -scheme BEAT -only-testing:BEATTests \
+            -destination "platform=iOS Simulator,id=$device_id" \
+            -derivedDataPath /tmp/beat-derived CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES TARGETED_DEVICE_FAMILY="1,2"
+      - name: Capture responsive UI on phone and expanded displays
+        run: |
+          ipad_id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin); print(next(d["udid"] for runtime,devices in data["devices"].items() if "iOS" in runtime for d in devices if d["name"].startswith("iPad")))')
+          phone_id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin); print(next(d["udid"] for runtime,devices in data["devices"].items() if "iOS" in runtime for d in devices if d["name"].startswith("iPhone")))')
+          for pair in "phone:$phone_id" "expanded:$ipad_id"; do
+            name=${pair%%:*}
+            device=${pair#*:}
+            xcodebuild test-without-building -project ios/BEAT.xcodeproj -scheme BEAT \
+              -only-testing:BEATUITests -destination "platform=iOS Simulator,id=$device" \
+              -resultBundlePath "/tmp/beat-ui-$name.xcresult" \
+              -derivedDataPath /tmp/beat-derived CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES TARGETED_DEVICE_FAMILY="1,2"
+            xcrun xcresulttool export attachments --path "/tmp/beat-ui-$name.xcresult" --output-path "/tmp/beat-previews/$name"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beat-responsive-ui
+          path: /tmp/beat-previews

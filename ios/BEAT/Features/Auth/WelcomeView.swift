@@ -6,6 +6,7 @@ struct WelcomeView: View {
 
     var body: some View {
         NavigationStack {
+            GeometryReader { canvas in
             ScrollView {
                 LazyVStack(spacing: 0) {
                     LandingHero(
@@ -19,7 +20,8 @@ struct WelcomeView: View {
                     LandingLegalFooter(document: $legalDocument)
                 }
             }
-            .ignoresSafeArea(edges: .top)
+            .environment(\.beatCanvasSize, canvas.size)
+            }
             .background(BeatTheme.paper)
             .navigationDestination(item: $authMode) { mode in
                 AuthView(mode: mode)

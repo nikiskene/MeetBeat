@@ -4,11 +4,14 @@ struct SettingsView: View {
     @EnvironmentObject private var auth: AuthStore
     @State private var model = SettingsModel()
     @State private var legalDocument: LegalDocument?
+    @Environment(\.colorScheme) private var appearance
+    @State private var showBugReport = false
+    @AppStorage("beat.showBugReportFloater") private var showBugReportFloater = false
+    @State private var bugReportingEnabled = false
     @State private var showDelete = false
 
     var body: some View {
-        NavigationStack {
-            Form {
+        Form {
                 if auth.isSuperAdmin {
                     Section {
                         NavigationLink {
@@ -29,6 +32,15 @@ struct SettingsView: View {
                     }
                 }
 
+                if bugReportingEnabled, auth.user?.id != nil {
+                    Section {
+                        Toggle("Floating bug-report button", isOn: $showBugReportFloater)
+                            .accessibilityIdentifier("settings.bugReportFloater")
+                        Button { showBugReport = true } label: { Label("Report an issue", systemImage: "ladybug") }
+                    } header: { Text("Support") } footer: {
+                        Text("Show a quick-report button above the tabs. You can always report an issue here.")
+                    }
+                }
                 Section("Account") {
                     LabeledContent("Email", value: auth.user?.email ?? "—")
                     Button("Sign out", role: .destructive) {
@@ -50,7 +62,16 @@ struct SettingsView: View {
                     }
                 }
             }
-            .task { await model.load(userID: auth.user?.id) }
+            .task {
+                await model.load(userID: auth.user?.id)
+                bugReportingEnabled = await BugReportRepository().isEnabled()
+            }
+            .sheet(isPresented: $showBugReport) {
+                if let userID = auth.user?.id {
+                    BugReportSheet(userID: userID, currentScreen: "Settings", appearance: appearance == .dark ? "dark" : "light",
+                                   draft: BugReportDraft())
+                }
+            }
             .sheet(item: $legalDocument) { document in
                 NavigationStack { LegalDocumentView(document: document) }
             }
@@ -65,35 +86,11 @@ struct SettingsView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                 }
             }
-        }
     }
 
     @ViewBuilder
     private var discoverySections: some View {
         if let settings = model.settings {
-            Section("Who do you want to meet?") {
-                ForEach(DiscoveryInterest.allCases) { option in
-                    Toggle(option.label, isOn: model.interestBinding(option.rawValue))
-                }
-            }
-            Section("Age range") {
-                AgeValueControl(
-                    title: "Minimum",
-                    value: model.currentMinAge,
-                    canDecrease: model.currentMinAge > 18,
-                    canIncrease: model.currentMinAge < model.currentMaxAge - 1,
-                    decrease: { model.changeMinimum(by: -1) },
-                    increase: { model.changeMinimum(by: 1) }
-                )
-                AgeValueControl(
-                    title: "Maximum",
-                    value: model.currentMaxAge,
-                    canDecrease: model.currentMaxAge > model.currentMinAge + 1,
-                    canIncrease: model.currentMaxAge < 99,
-                    decrease: { model.changeMaximum(by: -1) },
-                    increase: { model.changeMaximum(by: 1) }
-                )
-            }
             Section("Distance: \(settings.maxDistanceKM) km") {
                 Slider(
                     value: model.distance,

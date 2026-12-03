@@ -24,6 +24,9 @@ struct ContentEntry: Codable, Sendable {
 final class ContentService: ObservableObject {
     static let shared = ContentService()
     @Published private var remote: [String: String] = [:]
+    #if DEBUG
+    private var loggedFallbacks: Set<String> = []
+    #endif
     private let cacheKey = "beat.content.en"
 
     private init() {
@@ -37,7 +40,7 @@ final class ContentService: ObservableObject {
         let candidate = remote[key]?.trimmingCharacters(in: .whitespacesAndNewlines)
         let result = Self.resolve(candidate, fallback: fallback, values: values)
         #if DEBUG
-        if candidate == nil {
+        if candidate == nil && loggedFallbacks.insert(key).inserted {
             print("BEAT content fallback used for missing key: \(key)")
         }
         if result.range(of: #"\{[^}]+\}"#, options: .regularExpression) != nil {
@@ -63,13 +66,7 @@ final class ContentService: ObservableObject {
 
     func refresh() async {
         do {
-            let entries: [ContentEntry] = try await SupabaseProvider.client
-                .from("app_content")
-                .select("content_key, title, value, metadata, locale, content_version, is_active, updated_at")
-                .eq("locale", value: "en")
-                .eq("is_active", value: true)
-                .execute()
-                .value
+            let entries = try await ContentRepository().fetch()
             let values: [String: String] = Dictionary(uniqueKeysWithValues: entries.compactMap {
                 let value = $0.value.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !value.isEmpty else { return nil }
@@ -84,5 +81,16 @@ final class ContentService: ObservableObject {
             print("BEAT content refresh failed: \(error.localizedDescription)")
             #endif
         }
+    }
+}
+
+private struct ContentRepository: Sendable {
+    func fetch() async throws -> [ContentEntry] {
+        try await SupabaseProvider.client
+            .from("app_content")
+            .select("content_key, title, value, metadata, locale, content_version, is_active, updated_at")
+            .eq("locale", value: "en")
+            .eq("is_active", value: true)
+            .execute().value
     }
 }
