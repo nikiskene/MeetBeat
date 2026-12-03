@@ -10,6 +10,7 @@ struct InvitationCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
+            Capsule().fill(invitation.beat.color).frame(width: 38, height: 5)
             HStack(spacing: 10) {
                 Label(invitation.beat.label, systemImage: invitation.beat.symbol)
                     .font(.caption.weight(.semibold)).foregroundStyle(invitation.beat.color)
@@ -58,9 +59,13 @@ struct InvitationCard: View {
                 }.buttonStyle(BeatPrimaryButtonStyle()).disabled(hasReplied)
             }
         }
-        .padding(22).background(BeatTheme.card)
-        .clipShape(RoundedRectangle(cornerRadius: 26))
-        .overlay(RoundedRectangle(cornerRadius: 26).stroke(BeatTheme.border))
+        .padding(24)
+        .background {
+            LinearGradient(colors: [invitation.beat.color.opacity(0.10), BeatTheme.card],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 30))
+        .overlay(RoundedRectangle(cornerRadius: 30).stroke(invitation.beat.color.opacity(0.18)))
         .shadow(color: BeatTheme.brandDark.opacity(0.035), radius: 16, y: 6)
     }
 }

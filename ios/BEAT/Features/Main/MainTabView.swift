@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MainTabView: View {
     @EnvironmentObject private var auth: AuthStore
+    @AppStorage("beat.showBugReportFloater") private var showBugReportFloater = false
     @State private var selectedTab = AppTab.today
     @State private var conversationUserID: UUID?
     @State private var showAvatarInvitation = false
@@ -19,6 +20,12 @@ struct MainTabView: View {
                 .tabItem { Label("You", systemImage: "person.crop.circle") }.tag(AppTab.profile)
         }
         .background(BeatTheme.paper)
+        .overlay(alignment: .bottomTrailing) {
+            if showBugReportFloater, let userID = auth.user?.id {
+                FloatingBugReporter(userID: userID, currentScreen: String(describing: selectedTab))
+                    .padding(.trailing, 18).padding(.bottom, 74)
+            }
+        }
         .task(id: auth.user?.id) { await inviteForMissingAvatar() }
         .sheet(isPresented: $showAvatarInvitation) {
             if let userID = auth.user?.id { AvatarChoiceSheet(userID: userID) { _ in } }

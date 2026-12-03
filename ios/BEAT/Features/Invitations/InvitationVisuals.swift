@@ -90,32 +90,53 @@ struct InvitationHero: View {
     let onCompose: () -> Void
     @Environment(\.beatCanvasSize) private var canvas
     @Environment(\.dynamicTypeSize) private var textSize
-    private var isCompact: Bool { BeatCanvasMode.resolve(canvas, accessibilityText: textSize.isAccessibilitySize) == .compact }
+    private var isCompact: Bool {
+        BeatCanvasMode.resolve(canvas, accessibilityText: textSize.isAccessibilitySize) == .compact
+    }
     var body: some View {
         Group {
-            if isCompact { VStack(alignment: .leading, spacing: 22) { copy; action } }
+            if isCompact { VStack(alignment: .leading, spacing: 26) { copy; action } }
             else {
                 HStack(alignment: .bottom, spacing: 32) {
                     copy.frame(maxWidth: .infinity, alignment: .leading)
-                    action.frame(width: 225)
+                    action.frame(width: 245)
                 }
             }
-        }.padding(.vertical, 6)
+        }
+        .padding(26)
+        .background {
+            ZStack(alignment: .topTrailing) {
+                BeatTheme.brandDark
+                Circle().stroke(.white.opacity(0.08), lineWidth: 32)
+                    .frame(width: 210, height: 210).offset(x: 90, y: -90)
+                Circle().fill(Color(hex: 0xA69AFF).opacity(0.12))
+                    .frame(width: 180, height: 180).blur(radius: 25).offset(x: 60, y: 120)
+            }.clipped()
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 30))
     }
     private var copy: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text(isManaging ? "A LITTLE INVITATION. A REAL POSSIBILITY." : "DIFFERENT MINDS. SHARED INTENTIONS.")
-                .font(.caption2.weight(.bold)).tracking(1.7).foregroundStyle(BeatTheme.accent)
-            Text(isManaging ? "Make room for\nyour kind of people." : "What would you\nenjoy sharing today?")
-                .font(.system(.largeTitle, design: .rounded).weight(.bold))
-                .foregroundStyle(BeatTheme.ink).fixedSize(horizontal: false, vertical: true)
-            Text(isManaging ? "Your invitations and the replies they start. All at your pace."
-                 : "A quiet coffee. A shared obsession. Good company, as you are.")
-                .font(.body).foregroundStyle(BeatTheme.muted).lineSpacing(3)
+        VStack(alignment: .leading, spacing: 18) {
+            Label(isManaging ? "YOUR CORNER OF BEAT" : "CONNECTION, WITHOUT THE BOXES", systemImage: "waveform")
+                .font(.caption2.weight(.bold)).tracking(1.5).foregroundStyle(Color(hex: 0xD5F480))
+            Text(isManaging ? "Small invitation.\nBig possibility." : "Your people.\nYour pace.")
+                .font(.system(.largeTitle, design: .rounded).weight(.heavy))
+                .foregroundStyle(.white).fixedSize(horizontal: false, vertical: true)
+            Text(isManaging ? "Invitations you’ve made. Conversations waiting to happen."
+                 : "Share a moment, a curiosity, a little quiet. Start with what feels like you.")
+                .font(.body).foregroundStyle(Color(hex: 0xD5D0E6)).lineSpacing(3)
         }
     }
     private var action: some View {
-        Button(action: onCompose) { Label("Make an invitation", systemImage: "plus") }
-            .buttonStyle(BeatPrimaryButtonStyle()).accessibilityIdentifier("invitation.compose")
+        Button(action: onCompose) {
+            HStack {
+                Text("Make an invitation")
+                Spacer()
+                Image(systemName: "arrow.up.right")
+            }
+            .font(.headline).padding(.horizontal, 18).frame(minHeight: 56)
+            .foregroundStyle(BeatTheme.brandDark)
+            .background(Color(hex: 0xD5F480)).clipShape(RoundedRectangle(cornerRadius: 18))
+        }.buttonStyle(.plain).accessibilityIdentifier("invitation.compose")
     }
 }

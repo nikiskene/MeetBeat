@@ -6,6 +6,7 @@ struct SettingsView: View {
     @State private var legalDocument: LegalDocument?
     @Environment(\.colorScheme) private var appearance
     @State private var showBugReport = false
+    @AppStorage("beat.showBugReportFloater") private var showBugReportFloater = false
     @State private var bugReportingEnabled = false
     @State private var showDelete = false
 
@@ -32,8 +33,12 @@ struct SettingsView: View {
                 }
 
                 if bugReportingEnabled, auth.user?.id != nil {
-                    Section("Support") {
+                    Section {
+                        Toggle("Floating bug-report button", isOn: $showBugReportFloater)
+                            .accessibilityIdentifier("settings.bugReportFloater")
                         Button { showBugReport = true } label: { Label("Report an issue", systemImage: "ladybug") }
+                    } header: { Text("Support") } footer: {
+                        Text("Show a quick-report button above the tabs. You can always report an issue here.")
                     }
                 }
                 Section("Account") {
