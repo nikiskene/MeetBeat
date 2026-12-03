@@ -44,4 +44,3 @@ struct InvitationModerationView: View {
         } catch { self.error = error.localizedDescription }
     }
 }
-

@@ -124,13 +124,16 @@ final class AuthStore: ObservableObject {
 
     private func refreshAdminRole() async {
         do {
-            let value: Bool = try await client
-                .rpc("can_moderate_invitations")
-                .execute()
-                .value
+            let value = try await AdminRoleRepository().fetch()
             isSuperAdmin = value
         } catch {
             isSuperAdmin = false
         }
+    }
+}
+
+private struct AdminRoleRepository: Sendable {
+    func fetch() async throws -> Bool {
+        try await SupabaseProvider.client.rpc("can_moderate_invitations").execute().value
     }
 }

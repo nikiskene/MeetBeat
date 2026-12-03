@@ -63,13 +63,7 @@ final class ContentService: ObservableObject {
 
     func refresh() async {
         do {
-            let entries: [ContentEntry] = try await SupabaseProvider.client
-                .from("app_content")
-                .select("content_key, title, value, metadata, locale, content_version, is_active, updated_at")
-                .eq("locale", value: "en")
-                .eq("is_active", value: true)
-                .execute()
-                .value
+            let entries = try await ContentRepository().fetch()
             let values: [String: String] = Dictionary(uniqueKeysWithValues: entries.compactMap {
                 let value = $0.value.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !value.isEmpty else { return nil }
@@ -84,5 +78,16 @@ final class ContentService: ObservableObject {
             print("BEAT content refresh failed: \(error.localizedDescription)")
             #endif
         }
+    }
+}
+
+private struct ContentRepository: Sendable {
+    func fetch() async throws -> [ContentEntry] {
+        try await SupabaseProvider.client
+            .from("app_content")
+            .select("content_key, title, value, metadata, locale, content_version, is_active, updated_at")
+            .eq("locale", value: "en")
+            .eq("is_active", value: true)
+            .execute().value
     }
 }
