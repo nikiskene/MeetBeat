@@ -5,7 +5,7 @@ const db = new PGlite();
 const user = n => `00000000-0000-0000-0000-${String(n).padStart(12, '0')}`;
 const load = path => readFile(new URL(path, import.meta.url), 'utf8');
 await db.exec(await load('./schema.sql'));
-for (const name of ['20261203090000_invitations.sql', '20261203091000_invitation_consent.sql', '20261203092000_invitation_moderation.sql']) {
+for (const name of ['20261203090000_invitations.sql', '20261203091000_invitation_consent.sql', '20261203092000_invitation_moderation.sql', '20261203093000_message_boundaries.sql']) {
   await db.exec(await load(`../../supabase/migrations/${name}`));
 }
 for (const n of [1,2,3,4,5,6,99]) {

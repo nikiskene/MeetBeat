@@ -16,11 +16,18 @@ create table public.blocks(blocker_id uuid,blocked_id uuid);
 create table public.discovery_settings(user_id uuid primary key,max_distance_km integer);
 create table public.matches(
  id uuid primary key default gen_random_uuid(),user1_id uuid,user2_id uuid,
- created_at timestamptz not null default now(),unmatched_at timestamptz,
- unique(user1_id,user2_id)
+ created_at timestamptz not null default now(),last_message_at timestamptz,
+ unmatched_at timestamptz,unmatched_by uuid references public.profiles(id),
+ check(user1_id<>user2_id)
 );
 create table public.user_roles(user_id uuid,role text);
 -- Model the documented legacy failure so new moderation must be independent.
 create function public.is_super_admin() returns boolean language plpgsql as $$
  begin raise exception 'Legacy admin RPC is broken'; end
 $$;
+
+create table public.messages(
+ id uuid primary key default gen_random_uuid(),match_id uuid references public.matches(id),
+ sender_id uuid references public.profiles(id),type text,content text,
+ created_at timestamptz not null default now(),delivered_at timestamptz,read_at timestamptz
+);

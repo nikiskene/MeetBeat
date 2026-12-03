@@ -10,21 +10,23 @@ A member sends one short reply to an invitation. The host can accept or decline;
 
 Invitation actions include reporting and blocking. Hosts can long-press replies to report or block before accepting. Existing conversations gain visible Safety actions. Admin Dashboard → Invitation reports provides a private queue and remove/keep actions for reported content.
 
+The message-send RPC also enforces active adult accounts, bans, blocks and ended connections, preserving its existing API shape.
+
 The invitation grid adapts to available width, including expanded displays. This is responsive layout implementation, not a claim of device-specific iPhone Duo validation.
 
 ## Validation performed
 
-- 36 automated database checks on PGlite's PostgreSQL engine with a minimal legacy-schema fixture: authorization, minors, bans, blocks, distance, expiry, consent, report privacy, moderation, repeated actions and ended conversations.
+- 46 automated database checks on PGlite's PostgreSQL engine with a minimal legacy-schema fixture: authorization, minors, bans, blocks, distance, expiry, consent, report privacy, moderation, repeated actions and ended conversations.
 - Swift syntax parsing of the new feature and selected modified screens, Xcode source-reference integrity, and 200-line limits.
 - Existing web TypeScript check and production build.
 - Added XCTest draft-validation cases and a GitHub Actions macOS `build-for-testing` job.
 
-The Linux workspace has no Xcode/iOS SDK. Native SDK typechecking, simulator rendering, XCTest execution, real Supabase integration, signing and upload have NOT been completed. A parsed source file is not a successful Xcode build. The macOS workflow cannot run until the branch is published. No production migration or TestFlight upload was performed.
+The Linux workspace has no Xcode/iOS SDK. The published native source subsequently compiled successfully on the macOS CI runner and its XCTest suite passed on an iPhone simulator (run 47103594938). Real-device layout, live Supabase integration, signing and upload remain pending. A parsed source file alone is not a successful Xcode build. No production migration or TestFlight upload was performed.
 
 ## Integration order
 
-1. Review and rehearse the three `20261203` SQL migrations on a staging copy of the real backend. The test fixture is not a production schema verification. Confirm the existing `matches` table supports UUID ID defaults, `user1_id`, `user2_id`, `created_at`, and `unmatched_at`; existing matching/message RPCs must recognize accepted invitation pairs. Confirm `block_user` and `report_match_user` exist and `user_roles` contains the correct admin/super_admin assignments. New moderation and the native admin gate use `can_moderate_invitations`, independently of the documented broken legacy `is_super_admin` RPC.
-2. Apply the three migrations in timestamp order. Do not blindly replay unrelated historical migrations. Deploy the migrations before distributing the native update; no legacy-discovery fallback hides a missing invitation backend.
+1. Review and rehearse the four `20261203` SQL migrations on a staging copy of the real backend. The test fixture is not a production schema verification. Confirm the existing `matches` table supports UUID ID defaults, `user1_id`, `user2_id`, `created_at`, and `unmatched_at`; existing matching/message RPCs must recognize accepted invitation pairs. Confirm `block_user` and `report_match_user` exist and `user_roles` contains the correct admin/super_admin assignments. New moderation and the native admin gate use `can_moderate_invitations`, independently of the documented broken legacy `is_super_admin` RPC.
+2. Apply the four migrations in timestamp order. Do not blindly replay unrelated historical migrations. Deploy the migrations before distributing the native update; no legacy-discovery fallback hides a missing invitation backend.
 3. Open `ios/BEAT.xcodeproj` with the locally configured `ios/Config/Secrets.xcconfig`. Run the BEAT test target on a simulator. Do not commit credentials. Alternatively regenerate with `xcodegen generate` using `ios/project.yml` after preserving signing configuration.
 4. Exercise the two-account scenario below on staging. Inspect compact and expanded layouts, dark mode, VoiceOver and large text. Verify on supported iPhone Duo runtimes/hardware before claiming support.
 5. Choose a build number greater than the latest uploaded build; archive, validate and upload through Xcode. The repository's historical build number is not authoritative. Install through TestFlight and repeat the core scenario.

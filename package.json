@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "test:invitations": "node tests/invitations/database.test.mjs"
+    "test:invitations": "node tests/invitations/database.test.mjs && node tests/invitations/message-boundaries.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
