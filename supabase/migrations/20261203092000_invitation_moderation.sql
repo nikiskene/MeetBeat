@@ -14,7 +14,7 @@ create function public.admin_invitation_reports()
 returns table(id uuid,title text,body text,reason text,created_at timestamptz)
 language plpgsql stable security definer set search_path = public as $$
 begin
- if auth.uid() is null or not coalesce(public.is_super_admin(),false) then raise exception 'Admin required'; end if;
+ if auth.uid() is null or not coalesce(public.can_moderate_invitations(),false) then raise exception 'Admin required'; end if;
  return query select r.id,i.title,coalesce(reply.note,i.body),r.reason,r.created_at from invitation_reports r
  join connection_invitations i on i.id=r.invitation_id
  left join invitation_replies reply on reply.id=r.reply_id where r.reviewed_at is null order by r.created_at;
@@ -23,7 +23,7 @@ create function public.review_invitation_report(p_id uuid,p_remove boolean) retu
 language plpgsql security definer set search_path = public as $$
 declare target uuid; response_id uuid;
 begin
- if auth.uid() is null or not coalesce(public.is_super_admin(),false) then raise exception 'Admin required'; end if;
+ if auth.uid() is null or not coalesce(public.can_moderate_invitations(),false) then raise exception 'Admin required'; end if;
  select invitation_id,reply_id into target,response_id from invitation_reports where id=p_id;
  if target is null then raise exception 'Report unavailable'; end if;
  if p_remove and response_id is not null then

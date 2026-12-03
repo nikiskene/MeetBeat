@@ -125,7 +125,7 @@ final class AuthStore: ObservableObject {
     private func refreshAdminRole() async {
         do {
             let value: Bool = try await client
-                .rpc("is_super_admin")
+                .rpc("can_moderate_invitations")
                 .execute()
                 .value
             isSuperAdmin = value

@@ -39,8 +39,16 @@ alter table public.invitation_reports enable row level security;
 -- All client access uses guarded RPCs; no direct mutations or broad profile reads.
 revoke all on public.connection_invitations, public.invitation_replies, public.invitation_reports
  from public, anon, authenticated;
+-- Do not depend on the legacy is_super_admin RPC (documented as broken in BACKEND_UPDATE.md).
+create function public.can_moderate_invitations() returns boolean
+language sql stable security definer set search_path = public as $$
+ select auth.uid() is not null and exists(
+ select 1 from public.user_roles where user_id=auth.uid() and role::text in ('admin','super_admin'))
+$$;
+revoke all on function public.can_moderate_invitations() from public,anon;
+grant execute on function public.can_moderate_invitations() to authenticated;
 create policy "admins review invitation reports" on public.invitation_reports
- for select to authenticated using (public.is_super_admin());
+ for select to authenticated using (public.can_moderate_invitations());
 grant select on public.invitation_reports to authenticated;
 
 create function public.invitation_pair_allowed(a uuid, b uuid) returns boolean

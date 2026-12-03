@@ -19,6 +19,8 @@ create table public.matches(
  created_at timestamptz not null default now(),unmatched_at timestamptz,
  unique(user1_id,user2_id)
 );
-create function public.is_super_admin() returns boolean language sql stable as $$
- select auth.uid()='00000000-0000-0000-0000-000000000099'::uuid
+create table public.user_roles(user_id uuid,role text);
+-- Model the documented legacy failure so new moderation must be independent.
+create function public.is_super_admin() returns boolean language plpgsql as $$
+ begin raise exception 'Legacy admin RPC is broken'; end
 $$;

@@ -13,6 +13,7 @@ for (const n of [1,2,3,4,5,6,99]) {
   await db.query(`insert into profiles(id,display_name,city,birthdate,latitude,longitude)
     values($1,$2,'Vienna','1990-01-01',48.2,16.3)`,[user(n),`Member ${n}`]);
 }
+await db.query('insert into user_roles values($1,$2)',[user(99),'super_admin']);
 await db.exec(`update profiles set birthdate=current_date-interval '17 years' where id='${user(4)}';
  update profiles set is_banned=true where id='${user(5)}';
  update profiles set latitude=0,longitude=0 where id='${user(6)}';`);
