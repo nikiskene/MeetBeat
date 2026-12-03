@@ -20,7 +20,7 @@ struct MainTabView: View {
                 conversationUserID = userID
                 selectedTab = .messages
             }
-                .tabItem { Label("tab.matches", systemImage: "heart") }
+                .tabItem { Label("Connections", systemImage: "person.2") }
                 .tag(AppTab.matches)
             MessagesView(openWithUserID: $conversationUserID)
                 .tabItem { Label("tab.messages", systemImage: "message") }

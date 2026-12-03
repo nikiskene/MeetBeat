@@ -1,0 +1,24 @@
+-- Minimal legacy-schema contract; production migrations must also be rehearsed on staging.
+create role anon;
+create role authenticated;
+create schema auth;
+create table auth.users(id uuid primary key, deleted_at timestamptz);
+create function auth.uid() returns uuid language sql stable as $$
+ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid
+$$;
+grant usage on schema public,auth to anon,authenticated;
+grant execute on function auth.uid() to anon,authenticated;
+create table public.profiles(
+ id uuid primary key references auth.users(id),display_name text,city text,
+ birthdate date,is_banned boolean default false,latitude double precision,longitude double precision
+);
+create table public.blocks(blocker_id uuid,blocked_id uuid);
+create table public.discovery_settings(user_id uuid primary key,max_distance_km integer);
+create table public.matches(
+ id uuid primary key default gen_random_uuid(),user1_id uuid,user2_id uuid,
+ created_at timestamptz not null default now(),unmatched_at timestamptz,
+ unique(user1_id,user2_id)
+);
+create function public.is_super_admin() returns boolean language sql stable as $$
+ select auth.uid()='00000000-0000-0000-0000-000000000099'::uuid
+$$;

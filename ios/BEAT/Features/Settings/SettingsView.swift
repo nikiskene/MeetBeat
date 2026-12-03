@@ -71,29 +71,6 @@ struct SettingsView: View {
     @ViewBuilder
     private var discoverySections: some View {
         if let settings = model.settings {
-            Section("Who do you want to meet?") {
-                ForEach(DiscoveryInterest.allCases) { option in
-                    Toggle(option.label, isOn: model.interestBinding(option.rawValue))
-                }
-            }
-            Section("Age range") {
-                AgeValueControl(
-                    title: "Minimum",
-                    value: model.currentMinAge,
-                    canDecrease: model.currentMinAge > 18,
-                    canIncrease: model.currentMinAge < model.currentMaxAge - 1,
-                    decrease: { model.changeMinimum(by: -1) },
-                    increase: { model.changeMinimum(by: 1) }
-                )
-                AgeValueControl(
-                    title: "Maximum",
-                    value: model.currentMaxAge,
-                    canDecrease: model.currentMaxAge > model.currentMinAge + 1,
-                    canIncrease: model.currentMaxAge < 99,
-                    decrease: { model.changeMaximum(by: -1) },
-                    increase: { model.changeMaximum(by: 1) }
-                )
-            }
             Section("Distance: \(settings.maxDistanceKM) km") {
                 Slider(
                     value: model.distance,

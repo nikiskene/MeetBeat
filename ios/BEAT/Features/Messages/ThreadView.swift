@@ -73,6 +73,7 @@ struct ThreadView: View {
         .overlay {
             if isLoading { ProgressView() }
         }
+        .modifier(ConversationSafety(conversation: conversation))
         .task { await load() }
     }
 

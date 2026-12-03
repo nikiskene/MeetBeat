@@ -20,7 +20,7 @@ struct TodayView: View {
                         .tracking(2.5).foregroundStyle(BeatTheme.accent)
                     Text(showWheel
                          ? content.text("wheel.question", fallback: "What would feel good today?")
-                         : "People on your wavelength")
+                         : "Your kind of connection")
                         .font(BeatFont.light(34))
                     if showWheel {
                         Text(content.text("wheel.instruction", fallback: "Spin, scroll or use the arrows to explore."))
@@ -34,10 +34,9 @@ struct TodayView: View {
                         )
                     } else if let activeBeat {
                         ActiveBeatCard(beat: activeBeat.beat) { isEditing = true }
-                        DiscoveryView(
+                        InvitationBoardView(
                             beat: activeBeat.beat,
-                            onOpenConversation: onOpenConversation,
-                            onChangeBeat: { isEditing = true }
+                            onOpenConversation: onOpenConversation
                         )
                     }
                     if let errorMessage {
@@ -50,6 +49,9 @@ struct TodayView: View {
             .navigationTitle("BEAT")
             .navigationBarTitleDisplayMode(.inline)
             .task(id: auth.user?.id) { await load() }
+            .onReceive(Timer.publish(every: 30, on: .main, in: .common).autoconnect()) { _ in
+                if let activeBeat, !activeBeat.isActive { self.activeBeat = nil }
+            }
             .onReceive(NotificationCenter.default.publisher(for: .beatWheelSettingsChanged)) { _ in
                 Task { await loadOptions() }
             }

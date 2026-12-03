@@ -159,7 +159,6 @@ final class ProfileFormModel {
             requirements.append("a display name")
         }
         if birthdate == nil { requirements.append("a valid birthdate (YYYY-MM-DD, age 18+)") }
-        if gender.isEmpty { requirements.append("your gender") }
         if bio.trimmingCharacters(in: .whitespacesAndNewlines).count < 40 {
             requirements.append("a bio of at least 40 characters")
         }

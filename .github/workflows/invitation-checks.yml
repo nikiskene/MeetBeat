@@ -1,0 +1,31 @@
+name: Invitation checks
+on:
+  pull_request:
+  push:
+    branches: [feature/invitation-first]
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:invitations
+      - run: npm run typecheck
+      - run: npm run build
+  native:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure isolated test backend
+        run: |
+          cp ios/Config/Secrets.example.xcconfig ios/Config/Secrets.xcconfig
+          sed -i '' 's/YOUR_PROJECT/example/g' ios/Config/Secrets.xcconfig
+      - name: Build native iOS app and test bundle
+        run: |
+          xcodebuild build-for-testing -project ios/BEAT.xcodeproj -scheme BEAT \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath /tmp/beat-derived CODE_SIGNING_ALLOWED=NO

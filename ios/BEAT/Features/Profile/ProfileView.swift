@@ -63,17 +63,14 @@ struct ProfileView: View {
                         Task { await model.refreshLocation(userID: auth.user?.id) }
                     }
                 }
-                Section("profile.preferences") {
+                Section("About you — optional") {
                     Picker("profile.gender", selection: $model.gender) {
                         Text("profile.not_set").tag("")
                         Text("profile.gender_man").tag("man")
                         Text("profile.gender_woman").tag("woman")
                         Text("profile.gender_nonbinary").tag("non_binary")
                     }
-                    TextField(
-                        "profile.relationship_intention",
-                        text: $model.relationshipIntention
-                    )
+
                 }
                 ConnectionProfileSection(userID: auth.user?.id)
                 if let errorMessage = model.errorMessage {
