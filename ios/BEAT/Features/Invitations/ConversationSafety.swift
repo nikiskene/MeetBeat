@@ -1,5 +1,4 @@
 import SwiftUI
-import Supabase
 
 struct ConversationSafety: ViewModifier {
     let conversation: Conversation
@@ -45,9 +44,7 @@ struct ConversationSafety: ViewModifier {
         busy = true
         defer { busy = false }
         do {
-            try await SupabaseProvider.client.rpc("report_match_user", params: [
-                "p_match_id": conversation.id.uuidString, "p_reason": "other", "p_details": details
-            ]).execute()
+            try await InvitationRepository().reportConversation(matchID: conversation.id, details: details)
             details = ""
             result = "Report submitted."
         } catch { result = error.localizedDescription }

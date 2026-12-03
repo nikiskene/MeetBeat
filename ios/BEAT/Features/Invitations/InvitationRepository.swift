@@ -4,6 +4,21 @@ import Supabase
 struct InvitationRepository: Sendable {
     private let client = SupabaseProvider.client
 
+    func reportConversation(matchID: UUID, details: String) async throws {
+        try await client.rpc("report_match_user", params: [
+            "p_match_id": matchID.uuidString, "p_reason": "other", "p_details": details
+        ]).execute()
+    }
+
+    func moderationReports() async throws -> [InvitationReport] {
+        try await client.rpc("admin_invitation_reports").execute().value
+    }
+
+    func reviewReport(id: UUID, remove: Bool) async throws {
+        try await client.rpc("review_invitation_report", params: ReviewParams(p_id: id, p_remove: remove))
+            .execute()
+    }
+
     func fetch(beat: BeatOption?) async throws -> [ConnectionInvitation] {
         try await client.rpc("get_connection_invitations", params: ["p_beat": beat?.rawValue])
             .execute().value
@@ -60,4 +75,16 @@ private struct PublishParams: Encodable {
 private enum InvitationError: LocalizedError {
     case invalidDraft
     var errorDescription: String? { "Add an invitation title (5–100 characters) and details (10–600 characters)." }
+}
+
+struct InvitationReport: Decodable, Identifiable, Sendable {
+    let id: UUID
+    let title: String
+    let body: String
+    let reason: String
+}
+
+private struct ReviewParams: Encodable {
+    let p_id: UUID
+    let p_remove: Bool
 }

@@ -1,5 +1,4 @@
 import SwiftUI
-import Supabase
 
 struct InvitationModerationView: View {
     @State private var reports: [InvitationReport] = []
@@ -31,7 +30,7 @@ struct InvitationModerationView: View {
 
     private func load() async {
         do {
-            reports = try await SupabaseProvider.client.rpc("admin_invitation_reports").execute().value
+            reports = try await InvitationRepository().moderationReports()
             error = nil
         } catch { self.error = error.localizedDescription }
     }
@@ -40,22 +39,9 @@ struct InvitationModerationView: View {
         busy = true
         defer { busy = false }
         do {
-            try await SupabaseProvider.client.rpc("review_invitation_report", params: ReviewParams(
-                p_id: report.id, p_remove: remove
-            )).execute()
+            try await InvitationRepository().reviewReport(id: report.id, remove: remove)
             await load()
         } catch { self.error = error.localizedDescription }
     }
 }
 
-private struct InvitationReport: Decodable, Identifiable {
-    let id: UUID
-    let title: String
-    let body: String
-    let reason: String
-}
-
-private struct ReviewParams: Encodable {
-    let p_id: UUID
-    let p_remove: Bool
-}
